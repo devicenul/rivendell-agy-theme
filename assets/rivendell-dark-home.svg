@@ -12,9 +12,9 @@
     <filter id="dayRichness" color-interpolation-filters="sRGB">
       <feColorMatrix type="saturate" values="1.12" result="sat"/>
       <feComponentTransfer in="sat">
-        <feFuncR type="linear" slope="1.04" intercept="-0.02"/>
-        <feFuncG type="linear" slope="1.04" intercept="-0.02"/>
-        <feFuncB type="linear" slope="1.03" intercept="-0.01"/>
+        <feFuncR type="linear" slope="0.92" intercept="-0.01"/>
+        <feFuncG type="linear" slope="0.92" intercept="-0.01"/>
+        <feFuncB type="linear" slope="0.91" intercept="-0.01"/>
       </feComponentTransfer>
     </filter>
 

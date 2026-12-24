@@ -31,24 +31,24 @@ THEME_LIGHT = {
     "label": "Rivendell",
     "mode": "light",
     "seeds": {
-        "background": "#faf6ef",
-        "foreground": "#241d17",
-        "primary": "#8c5218",
-        "primaryForeground": "#fdfbf7",
-        "codeForeground": "#734210",
-        "sidebar": "#f2ece2",
-        "card": "#f5efe6",
-        "homeGlow": "#d99b4326",
-        "border": "#4a38261f",
-        "cardBorder": "#4a382629",
-        "link": "#176378",
-        "success": "#286942",
-        "warning": "#945708",
-        "error": "#b03228",
-        "sidebarStrong": "#e9e0d3",
-        "cardStrong": "#ede5d8",
-        "borderStrong": "#3d2c1c45",
-        "cardBorderStrong": "#3d2c1c54",
+        "background": "#f0e9dd",
+        "foreground": "#211a14",
+        "primary": "#804914",
+        "primaryForeground": "#fbf8f2",
+        "codeForeground": "#693b0d",
+        "sidebar": "#e7dfd1",
+        "card": "#ebe3d6",
+        "homeGlow": "#c98b3426",
+        "border": "#42322024",
+        "cardBorder": "#4232202e",
+        "link": "#14596e",
+        "success": "#235e3a",
+        "warning": "#874e05",
+        "error": "#a32c22",
+        "sidebarStrong": "#dcd2c2",
+        "cardStrong": "#e2d8c8",
+        "borderStrong": "#3626174a",
+        "cardBorderStrong": "#36261759",
     },
     "syntax": {
         "comment": "#6e6256",
@@ -79,7 +79,7 @@ THEME_LIGHT = {
         "chat": {
             "src": "assets/rivendell-light-chat.svg",
             "rendering": "auto",
-            "opacity": 0.44,
+            "opacity": 0.36,
         },
     },
 }
@@ -297,7 +297,7 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     lanterns_xml = build_elven_lanterns() if is_dark else ""
     stars_xml = build_stars() if is_dark else ""
 
-    base_bg = "#0e1019" if is_dark else "#faf6ef"
+    base_bg = "#0e1019" if is_dark else "#f0e9dd"
     rider_col = "#161a26" if is_dark else "#2b231d"
     cloak_col = "#2b3347" if is_dark else "#4a3c30"
     img_filter = "" if is_dark else ' filter="url(#dayRichness)"'
@@ -344,9 +344,9 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     <filter id="dayRichness" color-interpolation-filters="sRGB">
       <feColorMatrix type="saturate" values="1.12" result="sat"/>
       <feComponentTransfer in="sat">
-        <feFuncR type="linear" slope="1.04" intercept="-0.02"/>
-        <feFuncG type="linear" slope="1.04" intercept="-0.02"/>
-        <feFuncB type="linear" slope="1.03" intercept="-0.01"/>
+        <feFuncR type="linear" slope="0.92" intercept="-0.01"/>
+        <feFuncG type="linear" slope="0.92" intercept="-0.01"/>
+        <feFuncB type="linear" slope="0.91" intercept="-0.01"/>
       </feComponentTransfer>
     </filter>
 
