@@ -1,0 +1,77 @@
+name: Build & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Regenerate themes and SVGs (WCAG + XML validation)
+        run: |
+          set -euo pipefail
+          python3 -B tools/generate.py | tee generate.log
+          if grep -E '^\s+LOW\b' generate.log; then
+            echo "ERROR: Found LOW WCAG contrast entry!"
+            exit 1
+          fi
+          rm -f generate.log
+
+      - name: Check output files and <= 400 KiB SVG budget
+        run: |
+          set -euo pipefail
+          for f in \
+            themes/rivendell-light.json \
+            themes/rivendell-dark.json \
+            assets/rivendell-light-home.svg \
+            assets/rivendell-light-chat.svg \
+            assets/rivendell-dark-home.svg \
+            assets/rivendell-dark-chat.svg; do
+            test -f "$f" || { echo "Missing output file: $f"; exit 1; }
+          done
+          for svg in assets/rivendell-light-home.svg assets/rivendell-light-chat.svg assets/rivendell-dark-home.svg assets/rivendell-dark-chat.svg; do
+            sz=$(wc -c < "$svg")
+            echo "$svg: $sz bytes"
+            if [ "$sz" -gt 409600 ]; then
+              echo "ERROR: $svg exceeds 409600-byte (400 KiB) budget ($sz bytes)"
+              exit 1
+            fi
+          done
+
+      - name: Verify generated outputs match committed files
+        run: git diff --exit-code themes/ assets/
+
+  release:
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package runtime plugin zip
+        run: |
+          set -euo pipefail
+          rm -rf dist rivendell-theme.zip
+          mkdir -p dist/rivendell
+          cp plugin.json README.md dist/rivendell/
+          cp -r themes assets dist/rivendell/
+          (cd dist && zip -r ../rivendell-theme.zip rivendell)
+          unzip -l rivendell-theme.zip
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" rivendell-theme.zip \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes
