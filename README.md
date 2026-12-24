@@ -2,6 +2,12 @@
 
 A paired **Light & Dark** Antigravity UI theme set in the hidden autumn valley of Rivendell — warm alabaster parchment and burnished leaf-gold by day, moonlit silver-indigo and crystal lantern glow by night, backed by photorealistic matte-painting SVG wallpapers.
 
+| Light Mode | Dark Mode |
+| :---: | :---: |
+| ![Rivendell — Light](docs/preview-light.jpg) | ![Rivendell — Dark](docs/preview-dark.jpg) |
+
+*Static previews — inside Antigravity, waterfalls mist up from the gorge, autumn leaves drift on the breeze, crystal lanterns glow softly after dark, and every now and then a lone elven rider crosses the high stone bridge.*
+
 ## What's Inside
 
 - **Light Mode (`rivendell-light`)** — Warm alabaster parchment (`#faf6ef`), deep cedar ink (`#241d17`), burnished autumn-bronze primary (`#8c5218`), river-teal links (`#176378`), and evergreen sage accents (`#286942`).
@@ -18,7 +24,7 @@ All color pairs pass WCAG 2.1 contrast checks automatically, all four SVGs stay 
 
 ### Option 1: From a Release Zip (Easiest)
 
-1. Download `rivendell-theme.zip` from the [Releases](https://github.com/devicenul/rivendell-agy-theme/releases) page.
+1. Download `rivendell-theme.zip` from the [Releases](https://github.com/devicenul/rivendell-agy-theme/releases) page — or if you'd like all nine Middle-earth realms together, grab the all-in-one [Middle-earth Theme Bundle (`devicenul/lotr-agy-theme`)](https://github.com/devicenul/lotr-agy-theme).
 2. Unzip it into your Antigravity plugins folder so you end up with:
    ```text
    ~/.gemini/config/plugins/rivendell/
