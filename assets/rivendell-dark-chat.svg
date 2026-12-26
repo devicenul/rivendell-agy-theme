@@ -27,6 +27,11 @@
       <stop offset="60%" stop-color="#ffd070" stop-opacity="0.82"/>
       <stop offset="100%" stop-color="#e89428" stop-opacity="0.2"/>
     </radialGradient>
+    <radialGradient id="nightCloudGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c4d6f0" stop-opacity="0.92"/>
+      <stop offset="52%" stop-color="#8ea8cc" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#587096" stop-opacity="0"/>
+    </radialGradient>
     <!-- Waterfall Mist -->
     <radialGradient id="mistGrad" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#b8d2ea" stop-opacity="0.26"/>
@@ -120,10 +125,27 @@
     .lantern-b { animation: lanternB 6.3s ease-in-out infinite; }
     .lantern-c { animation: lanternC 5.7s ease-in-out infinite; }
 
+    /* Faint High Nocturnal Cloud Wisps Drifting Past the Moonlit Valley Sky (pure radial gradients) */
+    @keyframes nightCloudDriftA {
+      0% { transform: translateX(-180px); opacity: 0; }
+      18% { opacity: 0.13; }
+      82% { opacity: 0.13; }
+      100% { transform: translateX(1260px); opacity: 0; }
+    }
+    @keyframes nightCloudDriftB {
+      0% { transform: translateX(-220px); opacity: 0; }
+      20% { opacity: 0.10; }
+      80% { opacity: 0.10; }
+      100% { transform: translateX(1300px); opacity: 0; }
+    }
+    .night-cloud-a { animation: nightCloudDriftA 61s linear infinite -17s; }
+    .night-cloud-b { animation: nightCloudDriftB 89s linear infinite -53s; }
+
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
       .lantern-a, .lantern-b, .lantern-c { opacity: 0.88; }
       .star-twinkle { opacity: 0.8; }
+      .night-cloud-a, .night-cloud-b { opacity: 0; }
     }
   </style>
 
@@ -137,9 +159,19 @@
     <!-- 2. Cool Moonlit Twilight Glaze on cliffs/foliage -->
     <rect x="0" y="0" width="1344" height="756" fill="url(#nightCliffGlaze)" style="mix-blend-mode:multiply"/>
 
-    <!-- 3. Crescent Moon Halo & Twinkling Stars -->
+    <!-- 3. Crescent Moon Halo, Twinkling Stars & Faint Nocturnal Cloud Wisps -->
     <g id="night-sky-fx" style="mix-blend-mode:screen">
       <circle cx="550" cy="52" r="78" fill="url(#moonHaloGrad)" class="moon-halo"/>
+      <g opacity="0.75">
+        <g class="night-cloud-a">
+          <ellipse cx="95" cy="64" rx="115" ry="18" fill="url(#nightCloudGrad)"/>
+          <ellipse cx="155" cy="56" rx="76" ry="14" fill="url(#nightCloudGrad)"/>
+        </g>
+        <g class="night-cloud-b">
+          <ellipse cx="110" cy="102" rx="132" ry="19" fill="url(#nightCloudGrad)"/>
+          <ellipse cx="178" cy="96" rx="84" ry="14" fill="url(#nightCloudGrad)"/>
+        </g>
+      </g>
       <circle cx="495" cy="28" r="1.1" fill="#edf3ff" class="star-twinkle" style="animation-duration:4.5s;animation-delay:-0.8s"/>
       <circle cx="685" cy="22" r="1.0" fill="#edf3ff" class="star-twinkle" style="animation-duration:5.3s;animation-delay:-1.5s"/>
       <circle cx="810" cy="32" r="1.1" fill="#edf3ff" class="star-twinkle" style="animation-duration:4.9s;animation-delay:-3.1s"/>
@@ -202,6 +234,7 @@
       <g transform="translate(610,95)" opacity="0.48"><g class="leaf-a" style="animation-duration:19.3s;animation-delay:-14.2s"><ellipse cx="0" cy="0" rx="4.00" ry="1.88" fill="#b87a38" transform="rotate(-24)"/></g></g>
       <g transform="translate(1045,105)" opacity="0.48"><g class="leaf-a" style="animation-duration:17.9s;animation-delay:-11.5s"><ellipse cx="0" cy="0" rx="3.20" ry="1.50" fill="#d9a75c" transform="rotate(-24)"/></g></g>
       <g transform="translate(290,290)" opacity="0.48"><g class="leaf-b" style="animation-duration:20.3s;animation-delay:-16.1s"><ellipse cx="0" cy="0" rx="2.88" ry="1.35" fill="#c98d44" transform="rotate(-24)"/></g></g>
+      
     </g>
   </g>
 

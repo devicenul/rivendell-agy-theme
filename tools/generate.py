@@ -296,6 +296,28 @@ def build_autumn_leaves(is_dark: bool, is_home: bool) -> str:
     return "\n      ".join(out)
 
 
+def build_mist_leaves(is_dark: bool) -> str:
+    """Occasional golden autumn leaves drifting into the lower gorge mist and catching a warm highlight (Home-only)."""
+    col = "#e8b45c" if is_dark else "#f5c962"
+    op = "0.78" if is_dark else "0.94"
+    leaves = [
+        # (x, y, dur, delay, cls)
+        (486, 442, 31.7, -9.4, "mist-leaf-a"),
+        (972, 468, 43.3, -24.1, "mist-leaf-b"),
+    ]
+    out = []
+    for x, y, dur, delay, cls in leaves:
+        out.append(
+            f'<g transform="translate({x},{y})" opacity="{op}">'
+            f'<g class="{cls}" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s">'
+            f'<circle cx="0" cy="0" r="10.5" fill="url(#mistLeafGlow)" class="mist-leaf-glow" '
+            f'style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s"/>'
+            f'<ellipse cx="0" cy="0" rx="3.4" ry="1.6" fill="{col}" transform="rotate(-22)"/>'
+            f"</g></g>"
+        )
+    return "\n      ".join(out)
+
+
 def build_elven_lanterns() -> str:
     """Asynchronously glowing golden crystal lanterns tucked into Rivendell's pavilions (Dark mode)."""
     lanterns = [
@@ -351,6 +373,7 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     falls_xml = build_waterfalls(is_dark, is_home)
     river_xml = build_river_shimmer(is_dark, is_home)
     leaves_xml = build_autumn_leaves(is_dark, is_home)
+    mist_leaves_xml = build_mist_leaves(is_dark) if is_home else ""
     lanterns_xml = build_elven_lanterns() if is_dark else ""
     stars_xml = build_stars(is_home) if is_dark else ""
 
@@ -414,6 +437,11 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.96"/>
       <stop offset="60%" stop-color="#ffd070" stop-opacity="0.82"/>
       <stop offset="100%" stop-color="#e89428" stop-opacity="0.2"/>
+    </radialGradient>
+    <radialGradient id="nightCloudGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c4d6f0" stop-opacity="0.92"/>
+      <stop offset="52%" stop-color="#8ea8cc" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#587096" stop-opacity="0"/>
     </radialGradient>"""
         )
 
@@ -428,7 +456,12 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
 
     if is_home:
         defs_parts.append(
-            f"""    <linearGradient id="homeBottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
+            f"""    <radialGradient id="mistLeafGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{"#ffeeb8" if is_dark else "#fff5cc"}" stop-opacity="{"0.72" if is_dark else "0.86"}"/>
+      <stop offset="48%" stop-color="{"#e8a848" if is_dark else "#f5c156"}" stop-opacity="{"0.28" if is_dark else "0.36"}"/>
+      <stop offset="100%" stop-color="{"#b86c1c" if is_dark else "#e89c28"}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="homeBottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="{base_bg}" stop-opacity="0"/>
       <stop offset="48%" stop-color="{base_bg}" stop-opacity="0.72"/>
       <stop offset="84%" stop-color="{base_bg}" stop-opacity="0.98"/>
@@ -538,11 +571,28 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     .star-twinkle { transform-box: fill-box; transform-origin: center; animation: starTwinkle 5.5s ease-in-out infinite; }
     .lantern-a { animation: lanternA 5.1s ease-in-out infinite; }
     .lantern-b { animation: lanternB 6.3s ease-in-out infinite; }
-    .lantern-c { animation: lanternC 5.7s ease-in-out infinite; }"""
+    .lantern-c { animation: lanternC 5.7s ease-in-out infinite; }
+
+    /* Faint High Nocturnal Cloud Wisps Drifting Past the Moonlit Valley Sky (pure radial gradients) */
+    @keyframes nightCloudDriftA {
+      0% { transform: translateX(-180px); opacity: 0; }
+      18% { opacity: 0.13; }
+      82% { opacity: 0.13; }
+      100% { transform: translateX(1260px); opacity: 0; }
+    }
+    @keyframes nightCloudDriftB {
+      0% { transform: translateX(-220px); opacity: 0; }
+      20% { opacity: 0.10; }
+      80% { opacity: 0.10; }
+      100% { transform: translateX(1300px); opacity: 0; }
+    }
+    .night-cloud-a { animation: nightCloudDriftA 61s linear infinite -17s; }
+    .night-cloud-b { animation: nightCloudDriftB 89s linear infinite -53s; }"""
         )
         reduced_parts.extend([
             "      .lantern-a, .lantern-b, .lantern-c { opacity: 0.88; }",
             "      .star-twinkle { opacity: 0.8; }",
+            "      .night-cloud-a, .night-cloud-b { opacity: 0; }",
         ])
 
     if is_home:
@@ -575,21 +625,62 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     .rider-trot { animation: riderTrot 0.63s ease-in-out infinite; }
     .rider-cloak { transform-origin: 0.4px -8.2px; animation: cloakSway 1.37s ease-in-out infinite; }
     .horse-leg-a { transform-origin: -2.5px -1px; animation: legStrideA 0.63s ease-in-out infinite; }
-    .horse-leg-b { transform-origin: 2.5px -1px; animation: legStrideB 0.63s ease-in-out infinite; }"""
+    .horse-leg-b { transform-origin: 2.5px -1px; animation: legStrideB 0.63s ease-in-out infinite; }
+
+    /* Gorge-Mist Highlighted Golden Leaves (coprime 31.7s / 43.3s, Home-only) */
+    @keyframes mistLeafDriftA {
+      0%, 26% { transform: translate(0px, 0px) rotate(0deg) scaleY(1); opacity: 0; }
+      34% { transform: translate(12px, 28px) rotate(36deg) scaleY(0.48); opacity: 0.92; }
+      52% { transform: translate(32px, 84px) rotate(104deg) scaleY(-0.82); opacity: 0.88; }
+      72% { transform: translate(44px, 140px) rotate(172deg) scaleY(0.42); opacity: 0.96; }
+      84% { transform: translate(50px, 168px) rotate(214deg) scaleY(0.88); opacity: 0.72; }
+      92%, 100% { transform: translate(54px, 184px) rotate(246deg) scaleY(0.65); opacity: 0; }
+    }
+    @keyframes mistLeafDriftB {
+      0%, 34% { transform: translate(0px, 0px) rotate(0deg) scaleY(1); opacity: 0; }
+      42% { transform: translate(-10px, 26px) rotate(-34deg) scaleY(0.46); opacity: 0.90; }
+      58% { transform: translate(-24px, 82px) rotate(-98deg) scaleY(-0.78); opacity: 0.86; }
+      76% { transform: translate(-28px, 138px) rotate(-164deg) scaleY(0.40); opacity: 0.95; }
+      87% { transform: translate(-32px, 164px) rotate(-204deg) scaleY(0.86); opacity: 0.68; }
+      95%, 100% { transform: translate(-34px, 180px) rotate(-234deg) scaleY(0.60); opacity: 0; }
+    }
+    @keyframes mistLeafHighlight {
+      0%, 62% { transform: scale(0.45); opacity: 0; }
+      76% { transform: scale(1.18); opacity: 0.95; }
+      86% { transform: scale(1.05); opacity: 0.65; }
+      94%, 100% { transform: scale(0.75); opacity: 0; }
+    }
+    .mist-leaf-a { transform-box: fill-box; transform-origin: center; animation: mistLeafDriftA 31.7s ease-in-out infinite; }
+    .mist-leaf-b { transform-box: fill-box; transform-origin: center; animation: mistLeafDriftB 43.3s ease-in-out infinite; }
+    .mist-leaf-glow { transform-box: fill-box; transform-origin: center; animation: mistLeafHighlight 31.7s ease-in-out infinite; }"""
         )
-        reduced_parts.append("      .bridge-rider { transform: translate(745px, 361px); opacity: 0.85; }")
+        reduced_parts.extend([
+            "      .bridge-rider { transform: translate(745px, 361px); opacity: 0.85; }",
+            "      .mist-leaf-a, .mist-leaf-b, .mist-leaf-glow { opacity: 0; }",
+        ])
 
     style_xml = "\n\n".join(style_parts) + "\n\n    @media (prefers-reduced-motion: reduce) {\n" + "\n".join(reduced_parts) + "\n    }"
 
     if is_dark:
         lantern_op = "1" if is_home else "0.76"
+        night_cloud_op = "1" if is_home else "0.75"
         mode_fx = f"""
     <!-- 2. Cool Moonlit Twilight Glaze on cliffs/foliage -->
     <rect x="0" y="0" width="1344" height="756" fill="url(#nightCliffGlaze)" style="mix-blend-mode:multiply"/>
 
-    <!-- 3. Crescent Moon Halo & Twinkling Stars -->
+    <!-- 3. Crescent Moon Halo, Twinkling Stars & Faint Nocturnal Cloud Wisps -->
     <g id="night-sky-fx" style="mix-blend-mode:screen">
       <circle cx="550" cy="52" r="78" fill="url(#moonHaloGrad)" class="moon-halo"/>
+      <g opacity="{night_cloud_op}">
+        <g class="night-cloud-a">
+          <ellipse cx="95" cy="64" rx="115" ry="18" fill="url(#nightCloudGrad)"/>
+          <ellipse cx="155" cy="56" rx="76" ry="14" fill="url(#nightCloudGrad)"/>
+        </g>
+        <g class="night-cloud-b">
+          <ellipse cx="110" cy="102" rx="132" ry="19" fill="url(#nightCloudGrad)"/>
+          <ellipse cx="178" cy="96" rx="84" ry="14" fill="url(#nightCloudGrad)"/>
+        </g>
+      </g>
       {stars_xml}
     </g>
 
@@ -654,6 +745,7 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     <!-- 7. Drifting Golden Autumn Leaves -->
     <g id="autumn-leaves">
       {leaves_xml}
+      {mist_leaves_xml}
     </g>
   </g>
 

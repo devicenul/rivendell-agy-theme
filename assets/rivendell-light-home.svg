@@ -28,6 +28,11 @@
       <stop offset="62%" stop-color="#e6eff5" stop-opacity="0.11"/>
       <stop offset="100%" stop-color="#d6e4ed" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="mistLeafGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff5cc" stop-opacity="0.86"/>
+      <stop offset="48%" stop-color="#f5c156" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#e89c28" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="homeBottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#f0e9dd" stop-opacity="0"/>
       <stop offset="48%" stop-color="#f0e9dd" stop-opacity="0.72"/>
@@ -118,9 +123,37 @@
     .horse-leg-a { transform-origin: -2.5px -1px; animation: legStrideA 0.63s ease-in-out infinite; }
     .horse-leg-b { transform-origin: 2.5px -1px; animation: legStrideB 0.63s ease-in-out infinite; }
 
+    /* Gorge-Mist Highlighted Golden Leaves (coprime 31.7s / 43.3s, Home-only) */
+    @keyframes mistLeafDriftA {
+      0%, 26% { transform: translate(0px, 0px) rotate(0deg) scaleY(1); opacity: 0; }
+      34% { transform: translate(12px, 28px) rotate(36deg) scaleY(0.48); opacity: 0.92; }
+      52% { transform: translate(32px, 84px) rotate(104deg) scaleY(-0.82); opacity: 0.88; }
+      72% { transform: translate(44px, 140px) rotate(172deg) scaleY(0.42); opacity: 0.96; }
+      84% { transform: translate(50px, 168px) rotate(214deg) scaleY(0.88); opacity: 0.72; }
+      92%, 100% { transform: translate(54px, 184px) rotate(246deg) scaleY(0.65); opacity: 0; }
+    }
+    @keyframes mistLeafDriftB {
+      0%, 34% { transform: translate(0px, 0px) rotate(0deg) scaleY(1); opacity: 0; }
+      42% { transform: translate(-10px, 26px) rotate(-34deg) scaleY(0.46); opacity: 0.90; }
+      58% { transform: translate(-24px, 82px) rotate(-98deg) scaleY(-0.78); opacity: 0.86; }
+      76% { transform: translate(-28px, 138px) rotate(-164deg) scaleY(0.40); opacity: 0.95; }
+      87% { transform: translate(-32px, 164px) rotate(-204deg) scaleY(0.86); opacity: 0.68; }
+      95%, 100% { transform: translate(-34px, 180px) rotate(-234deg) scaleY(0.60); opacity: 0; }
+    }
+    @keyframes mistLeafHighlight {
+      0%, 62% { transform: scale(0.45); opacity: 0; }
+      76% { transform: scale(1.18); opacity: 0.95; }
+      86% { transform: scale(1.05); opacity: 0.65; }
+      94%, 100% { transform: scale(0.75); opacity: 0; }
+    }
+    .mist-leaf-a { transform-box: fill-box; transform-origin: center; animation: mistLeafDriftA 31.7s ease-in-out infinite; }
+    .mist-leaf-b { transform-box: fill-box; transform-origin: center; animation: mistLeafDriftB 43.3s ease-in-out infinite; }
+    .mist-leaf-glow { transform-box: fill-box; transform-origin: center; animation: mistLeafHighlight 31.7s ease-in-out infinite; }
+
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
       .bridge-rider { transform: translate(745px, 361px); opacity: 0.85; }
+      .mist-leaf-a, .mist-leaf-b, .mist-leaf-glow { opacity: 0; }
     }
   </style>
 
@@ -193,6 +226,8 @@
       <g transform="translate(1210,160)" opacity="0.86"><g class="leaf-b" style="animation-duration:22.7s;animation-delay:-3.6s"><ellipse cx="0" cy="0" rx="3.78" ry="1.77" fill="#f0c254" transform="rotate(-24)"/></g></g>
       <g transform="translate(290,290)" opacity="0.86"><g class="leaf-b" style="animation-duration:20.3s;animation-delay:-16.1s"><ellipse cx="0" cy="0" rx="2.88" ry="1.35" fill="#e8a838" transform="rotate(-24)"/></g></g>
       <g transform="translate(940,260)" opacity="0.86"><g class="leaf-a" style="animation-duration:18.1s;animation-delay:-7.3s"><ellipse cx="0" cy="0" rx="2.56" ry="1.20" fill="#d97b29" transform="rotate(-24)"/></g></g>
+      <g transform="translate(486,442)" opacity="0.94"><g class="mist-leaf-a" style="animation-duration:31.7s;animation-delay:-9.4s"><circle cx="0" cy="0" r="10.5" fill="url(#mistLeafGlow)" class="mist-leaf-glow" style="animation-duration:31.7s;animation-delay:-9.4s"/><ellipse cx="0" cy="0" rx="3.4" ry="1.6" fill="#f5c962" transform="rotate(-22)"/></g></g>
+      <g transform="translate(972,468)" opacity="0.94"><g class="mist-leaf-b" style="animation-duration:43.3s;animation-delay:-24.1s"><circle cx="0" cy="0" r="10.5" fill="url(#mistLeafGlow)" class="mist-leaf-glow" style="animation-duration:43.3s;animation-delay:-24.1s"/><ellipse cx="0" cy="0" rx="3.4" ry="1.6" fill="#f5c962" transform="rotate(-22)"/></g></g>
     </g>
   </g>
 
