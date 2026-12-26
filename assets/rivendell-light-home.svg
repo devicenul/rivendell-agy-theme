@@ -22,7 +22,7 @@
       <stop offset="55%" stop-color="#ffd996" stop-opacity="0.08"/>
       <stop offset="100%" stop-color="#ffd996" stop-opacity="0"/>
     </linearGradient>
-    <!-- Waterfall Mist -->
+    <!-- Waterfall Mist & Mist Leaf Highlight -->
     <radialGradient id="mistGrad" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#fffaf0" stop-opacity="0.40"/>
       <stop offset="62%" stop-color="#e6eff5" stop-opacity="0.11"/>
@@ -35,8 +35,8 @@
     </radialGradient>
     <linearGradient id="homeBottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#f0e9dd" stop-opacity="0"/>
-      <stop offset="48%" stop-color="#f0e9dd" stop-opacity="0.72"/>
-      <stop offset="84%" stop-color="#f0e9dd" stop-opacity="0.98"/>
+      <stop offset="52%" stop-color="#f0e9dd" stop-opacity="0.58"/>
+      <stop offset="86%" stop-color="#f0e9dd" stop-opacity="0.94"/>
       <stop offset="100%" stop-color="#f0e9dd" stop-opacity="1"/>
     </linearGradient>
   </defs>
@@ -93,13 +93,13 @@
     .beam-shimmer-a { animation: beamShimmer 19.7s ease-in-out infinite -5.3s; }
     .beam-shimmer-b { animation: beamShimmer 29.3s ease-in-out infinite -16.1s; }
 
-    /* Tiny Distant Elven Rider Crossing the High Curved Stone Bridge (prime 79s, Home-only) */
+    /* Distant Elven Rider Crossing the High Curved Stone Bridge (prime 43s, enters ~2.5s after load) */
     @keyframes bridgeRider {
-      0%, 58% { transform: translate(626px, 376px); opacity: 0; }
-      61% { transform: translate(638px, 373px); opacity: 0.88; }
-      72% { transform: translate(745px, 361px); opacity: 0.92; }
-      84% { transform: translate(854px, 373px); opacity: 0.88; }
-      87%, 100% { transform: translate(868px, 376px); opacity: 0; }
+      0%, 22% { transform: translate(626px, 376px); opacity: 0; }
+      26% { transform: translate(638px, 373px); opacity: 0.92; }
+      58% { transform: translate(745px, 361px); opacity: 0.96; }
+      90% { transform: translate(854px, 373px); opacity: 0.92; }
+      94%, 100% { transform: translate(868px, 376px); opacity: 0; }
     }
     @keyframes riderTrot {
       0%, 100% { transform: translateY(0px); }
@@ -117,13 +117,13 @@
       0%, 100% { transform: rotate(18deg); }
       50% { transform: rotate(-16deg); }
     }
-    .bridge-rider { animation: bridgeRider 79s linear infinite -34s; }
+    .bridge-rider { animation: bridgeRider 43s linear infinite -7s; }
     .rider-trot { animation: riderTrot 0.63s ease-in-out infinite; }
     .rider-cloak { transform-origin: 0.4px -8.2px; animation: cloakSway 1.37s ease-in-out infinite; }
     .horse-leg-a { transform-origin: -2.5px -1px; animation: legStrideA 0.63s ease-in-out infinite; }
     .horse-leg-b { transform-origin: 2.5px -1px; animation: legStrideB 0.63s ease-in-out infinite; }
 
-    /* Gorge-Mist Highlighted Golden Leaves (coprime 31.7s / 43.3s, Home-only) */
+    /* Gorge-Mist Highlighted Golden Leaves (coprime 31.7s / 43.3s) */
     @keyframes mistLeafDriftA {
       0%, 26% { transform: translate(0px, 0px) rotate(0deg) scaleY(1); opacity: 0; }
       34% { transform: translate(12px, 28px) rotate(36deg) scaleY(0.48); opacity: 0.92; }
@@ -202,17 +202,19 @@
       <line x1="612" y1="684" x2="702" y2="680" stroke="#fff7d6" stroke-width="1.8" stroke-linecap="round" class="river-glint" style="animation-duration:4.7s;animation-delay:-2.9s"/>
       <line x1="742" y1="696" x2="824" y2="693" stroke="#a8ece6" stroke-width="1.6" stroke-linecap="round" class="river-glint" style="animation-duration:7.9s;animation-delay:-5.2s"/>
     </g>
-    <!-- 5. Tiny Distant Elven Rider Crossing the High Curved Stone Bridge (Home-only) -->
+    <!-- 5. Distant Elven Rider Crossing the High Curved Stone Bridge -->
     <g class="bridge-rider">
       <g class="rider-trot">
-        <!-- Horse silhouette with subtle counter-phase leg stride -->
-        <ellipse cx="0" cy="-2" rx="4.2" ry="1.8" fill="#2b231d"/>
-        <line x1="-2.5" y1="-1" x2="-3.2" y2="2" stroke="#2b231d" stroke-width="1" class="horse-leg-a"/>
-        <line x1="2.5" y1="-1" x2="3.2" y2="2" stroke="#2b231d" stroke-width="1" class="horse-leg-b"/>
-        <path d="M 3.2 -2.6 L 5.2 -5.0 L 6.4 -4.2 L 4.4 -1.6 Z" fill="#2b231d"/>
-        <!-- Cloaked rider with subtle cloak sway -->
-        <path d="M -1.5 -3.4 L 0.4 -8.2 L 2.2 -3.4 Z" fill="#4a3c30" class="rider-cloak"/>
-        <circle cx="0.6" cy="-9.2" r="1.15" fill="#2b231d"/>
+        <g transform="scale(1.35)">
+          <!-- Horse silhouette with subtle counter-phase leg stride -->
+          <ellipse cx="0" cy="-2" rx="4.2" ry="1.8" fill="#2b231d"/>
+          <line x1="-2.5" y1="-1" x2="-3.2" y2="2" stroke="#2b231d" stroke-width="1" class="horse-leg-a"/>
+          <line x1="2.5" y1="-1" x2="3.2" y2="2" stroke="#2b231d" stroke-width="1" class="horse-leg-b"/>
+          <path d="M 3.2 -2.6 L 5.2 -5.0 L 6.4 -4.2 L 4.4 -1.6 Z" fill="#2b231d"/>
+          <!-- Cloaked rider with subtle cloak sway -->
+          <path d="M -1.5 -3.4 L 0.4 -8.2 L 2.2 -3.4 Z" fill="#4a3c30" class="rider-cloak"/>
+          <circle cx="0.6" cy="-9.2" r="1.15" fill="#2b231d"/>
+        </g>
       </g>
     </g>
 
@@ -226,11 +228,13 @@
       <g transform="translate(1210,160)" opacity="0.86"><g class="leaf-b" style="animation-duration:22.7s;animation-delay:-3.6s"><ellipse cx="0" cy="0" rx="3.78" ry="1.77" fill="#f0c254" transform="rotate(-24)"/></g></g>
       <g transform="translate(290,290)" opacity="0.86"><g class="leaf-b" style="animation-duration:20.3s;animation-delay:-16.1s"><ellipse cx="0" cy="0" rx="2.88" ry="1.35" fill="#e8a838" transform="rotate(-24)"/></g></g>
       <g transform="translate(940,260)" opacity="0.86"><g class="leaf-a" style="animation-duration:18.1s;animation-delay:-7.3s"><ellipse cx="0" cy="0" rx="2.56" ry="1.20" fill="#d97b29" transform="rotate(-24)"/></g></g>
-      <g transform="translate(486,442)" opacity="0.94"><g class="mist-leaf-a" style="animation-duration:31.7s;animation-delay:-9.4s"><circle cx="0" cy="0" r="10.5" fill="url(#mistLeafGlow)" class="mist-leaf-glow" style="animation-duration:31.7s;animation-delay:-9.4s"/><ellipse cx="0" cy="0" rx="3.4" ry="1.6" fill="#f5c962" transform="rotate(-22)"/></g></g>
-      <g transform="translate(972,468)" opacity="0.94"><g class="mist-leaf-b" style="animation-duration:43.3s;animation-delay:-24.1s"><circle cx="0" cy="0" r="10.5" fill="url(#mistLeafGlow)" class="mist-leaf-glow" style="animation-duration:43.3s;animation-delay:-24.1s"/><ellipse cx="0" cy="0" rx="3.4" ry="1.6" fill="#f5c962" transform="rotate(-22)"/></g></g>
+      <g id="mist-leaves">
+        <g transform="translate(486,442)" opacity="0.94"><g class="mist-leaf-a" style="animation-duration:31.7s;animation-delay:-9.4s"><circle cx="0" cy="0" r="10.5" fill="url(#mistLeafGlow)" class="mist-leaf-glow" style="animation-duration:31.7s;animation-delay:-9.4s"/><ellipse cx="0" cy="0" rx="3.4" ry="1.6" fill="#f5c962" transform="rotate(-22)"/></g></g>
+        <g transform="translate(972,468)" opacity="0.94"><g class="mist-leaf-b" style="animation-duration:43.3s;animation-delay:-24.1s"><circle cx="0" cy="0" r="10.5" fill="url(#mistLeafGlow)" class="mist-leaf-glow" style="animation-duration:43.3s;animation-delay:-24.1s"/><ellipse cx="0" cy="0" rx="3.4" ry="1.6" fill="#f5c962" transform="rotate(-22)"/></g></g>
+      </g>
     </g>
   </g>
 
   <!-- 8. Surface-specific edge glaze / Home bottom fade -->
-  <rect x="0" y="545" width="1344" height="211" fill="url(#homeBottomFade)"/>
+  <rect x="0" y="595" width="1344" height="161" fill="url(#homeBottomFade)"/>
 </svg>

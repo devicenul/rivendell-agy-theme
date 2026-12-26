@@ -296,10 +296,11 @@ def build_autumn_leaves(is_dark: bool, is_home: bool) -> str:
     return "\n      ".join(out)
 
 
-def build_mist_leaves(is_dark: bool) -> str:
-    """Occasional golden autumn leaves drifting into the lower gorge mist and catching a warm highlight (Home-only)."""
+def build_mist_leaves(is_dark: bool, is_home: bool) -> str:
+    """Occasional golden autumn leaves drifting into the lower gorge mist and catching a warm highlight."""
     col = "#e8b45c" if is_dark else "#f5c962"
-    op = "0.78" if is_dark else "0.94"
+    op = ("0.78" if is_dark else "0.94") if is_home else ("0.68" if is_dark else "0.86")
+    calm_cls = "" if is_home else ' class="calm-hide"'
     leaves = [
         # (x, y, dur, delay, cls)
         (486, 442, 31.7, -9.4, "mist-leaf-a"),
@@ -315,7 +316,7 @@ def build_mist_leaves(is_dark: bool) -> str:
             f'<ellipse cx="0" cy="0" rx="3.4" ry="1.6" fill="{col}" transform="rotate(-22)"/>'
             f"</g></g>"
         )
-    return "\n      ".join(out)
+    return f'<g id="mist-leaves"{calm_cls}>\n        ' + "\n        ".join(out) + "\n      </g>"
 
 
 def build_elven_lanterns() -> str:
@@ -373,17 +374,17 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     falls_xml = build_waterfalls(is_dark, is_home)
     river_xml = build_river_shimmer(is_dark, is_home)
     leaves_xml = build_autumn_leaves(is_dark, is_home)
-    mist_leaves_xml = build_mist_leaves(is_dark) if is_home else ""
+    mist_leaves_xml = build_mist_leaves(is_dark, is_home)
     lanterns_xml = build_elven_lanterns() if is_dark else ""
     stars_xml = build_stars(is_home) if is_dark else ""
 
     base_bg = "#0e1019" if is_dark else "#f0e9dd"
-    rider_col = "#161a26" if is_dark else "#2b231d"
-    cloak_col = "#2b3347" if is_dark else "#4a3c30"
+    rider_col = "#1b2234" if is_dark else "#2b231d"
+    cloak_col = "#7e9ac2" if is_dark else "#4a3c30"
     img_filter = "" if is_dark else ' filter="url(#dayRichness)"'
 
     if is_home:
-        extra_fade = '<rect x="0" y="545" width="1344" height="211" fill="url(#homeBottomFade)"/>'
+        extra_fade = '<rect x="0" y="595" width="1344" height="161" fill="url(#homeBottomFade)"/>'
     else:
         extra_fade = '<rect x="0" y="0" width="1344" height="756" fill="url(#chatVignette)"/>'
 
@@ -439,32 +440,37 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       <stop offset="100%" stop-color="#e89428" stop-opacity="0.2"/>
     </radialGradient>
     <radialGradient id="nightCloudGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#c4d6f0" stop-opacity="0.92"/>
-      <stop offset="52%" stop-color="#8ea8cc" stop-opacity="0.46"/>
-      <stop offset="100%" stop-color="#587096" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#0b1020" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#131c33" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#1a2540" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="riderLanternHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4cf" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#f6dc9b" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#d99830" stop-opacity="0"/>
     </radialGradient>"""
         )
 
     defs_parts.append(
-        f"""    <!-- Waterfall Mist -->
+        f"""    <!-- Waterfall Mist & Mist Leaf Highlight -->
     <radialGradient id="mistGrad" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="{"#b8d2ea" if is_dark else "#fffaf0"}" stop-opacity="{"0.26" if is_dark else "0.40"}"/>
       <stop offset="62%" stop-color="{"#7a98b8" if is_dark else "#e6eff5"}" stop-opacity="0.11"/>
       <stop offset="100%" stop-color="{"#3a4e68" if is_dark else "#d6e4ed"}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mistLeafGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{"#ffeeb8" if is_dark else "#fff5cc"}" stop-opacity="{"0.72" if is_dark else "0.86"}"/>
+      <stop offset="48%" stop-color="{"#e8a848" if is_dark else "#f5c156"}" stop-opacity="{"0.28" if is_dark else "0.36"}"/>
+      <stop offset="100%" stop-color="{"#b86c1c" if is_dark else "#e89c28"}" stop-opacity="0"/>
     </radialGradient>"""
     )
 
     if is_home:
         defs_parts.append(
-            f"""    <radialGradient id="mistLeafGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{"#ffeeb8" if is_dark else "#fff5cc"}" stop-opacity="{"0.72" if is_dark else "0.86"}"/>
-      <stop offset="48%" stop-color="{"#e8a848" if is_dark else "#f5c156"}" stop-opacity="{"0.28" if is_dark else "0.36"}"/>
-      <stop offset="100%" stop-color="{"#b86c1c" if is_dark else "#e89c28"}" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="homeBottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
+            f"""    <linearGradient id="homeBottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="{base_bg}" stop-opacity="0"/>
-      <stop offset="48%" stop-color="{base_bg}" stop-opacity="0.72"/>
-      <stop offset="84%" stop-color="{base_bg}" stop-opacity="0.98"/>
+      <stop offset="52%" stop-color="{base_bg}" stop-opacity="0.58"/>
+      <stop offset="86%" stop-color="{base_bg}" stop-opacity="0.94"/>
       <stop offset="100%" stop-color="{base_bg}" stop-opacity="1"/>
     </linearGradient>"""
         )
@@ -573,17 +579,17 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     .lantern-b { animation: lanternB 6.3s ease-in-out infinite; }
     .lantern-c { animation: lanternC 5.7s ease-in-out infinite; }
 
-    /* Faint High Nocturnal Cloud Wisps Drifting Past the Moonlit Valley Sky (pure radial gradients) */
+    /* Nocturnal Occluding Cloud Wisps Drifting Past the Moonlit Valley Sky (normal blend) */
     @keyframes nightCloudDriftA {
       0% { transform: translateX(-180px); opacity: 0; }
-      18% { opacity: 0.13; }
-      82% { opacity: 0.13; }
+      18% { opacity: 0.40; }
+      82% { opacity: 0.40; }
       100% { transform: translateX(1260px); opacity: 0; }
     }
     @keyframes nightCloudDriftB {
       0% { transform: translateX(-220px); opacity: 0; }
-      20% { opacity: 0.10; }
-      80% { opacity: 0.10; }
+      20% { opacity: 0.32; }
+      80% { opacity: 0.32; }
       100% { transform: translateX(1300px); opacity: 0; }
     }
     .night-cloud-a { animation: nightCloudDriftA 61s linear infinite -17s; }
@@ -595,15 +601,14 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
             "      .night-cloud-a, .night-cloud-b { opacity: 0; }",
         ])
 
-    if is_home:
-        style_parts.append(
-            """    /* Tiny Distant Elven Rider Crossing the High Curved Stone Bridge (prime 79s, Home-only) */
+    style_parts.append(
+        """    /* Distant Elven Rider Crossing the High Curved Stone Bridge (prime 43s, enters ~2.5s after load) */
     @keyframes bridgeRider {
-      0%, 58% { transform: translate(626px, 376px); opacity: 0; }
-      61% { transform: translate(638px, 373px); opacity: 0.88; }
-      72% { transform: translate(745px, 361px); opacity: 0.92; }
-      84% { transform: translate(854px, 373px); opacity: 0.88; }
-      87%, 100% { transform: translate(868px, 376px); opacity: 0; }
+      0%, 22% { transform: translate(626px, 376px); opacity: 0; }
+      26% { transform: translate(638px, 373px); opacity: 0.92; }
+      58% { transform: translate(745px, 361px); opacity: 0.96; }
+      90% { transform: translate(854px, 373px); opacity: 0.92; }
+      94%, 100% { transform: translate(868px, 376px); opacity: 0; }
     }
     @keyframes riderTrot {
       0%, 100% { transform: translateY(0px); }
@@ -621,13 +626,13 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       0%, 100% { transform: rotate(18deg); }
       50% { transform: rotate(-16deg); }
     }
-    .bridge-rider { animation: bridgeRider 79s linear infinite -34s; }
+    .bridge-rider { animation: bridgeRider 43s linear infinite -7s; }
     .rider-trot { animation: riderTrot 0.63s ease-in-out infinite; }
     .rider-cloak { transform-origin: 0.4px -8.2px; animation: cloakSway 1.37s ease-in-out infinite; }
     .horse-leg-a { transform-origin: -2.5px -1px; animation: legStrideA 0.63s ease-in-out infinite; }
     .horse-leg-b { transform-origin: 2.5px -1px; animation: legStrideB 0.63s ease-in-out infinite; }
 
-    /* Gorge-Mist Highlighted Golden Leaves (coprime 31.7s / 43.3s, Home-only) */
+    /* Gorge-Mist Highlighted Golden Leaves (coprime 31.7s / 43.3s) */
     @keyframes mistLeafDriftA {
       0%, 26% { transform: translate(0px, 0px) rotate(0deg) scaleY(1); opacity: 0; }
       34% { transform: translate(12px, 28px) rotate(36deg) scaleY(0.48); opacity: 0.92; }
@@ -653,11 +658,11 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     .mist-leaf-a { transform-box: fill-box; transform-origin: center; animation: mistLeafDriftA 31.7s ease-in-out infinite; }
     .mist-leaf-b { transform-box: fill-box; transform-origin: center; animation: mistLeafDriftB 43.3s ease-in-out infinite; }
     .mist-leaf-glow { transform-box: fill-box; transform-origin: center; animation: mistLeafHighlight 31.7s ease-in-out infinite; }"""
-        )
-        reduced_parts.extend([
-            "      .bridge-rider { transform: translate(745px, 361px); opacity: 0.85; }",
-            "      .mist-leaf-a, .mist-leaf-b, .mist-leaf-glow { opacity: 0; }",
-        ])
+    )
+    reduced_parts.extend([
+        "      .bridge-rider { transform: translate(745px, 361px); opacity: 0.85; }",
+        "      .mist-leaf-a, .mist-leaf-b, .mist-leaf-glow { opacity: 0; }",
+    ])
 
     style_xml = "\n\n".join(style_parts) + "\n\n    @media (prefers-reduced-motion: reduce) {\n" + "\n".join(reduced_parts) + "\n    }"
 
@@ -668,20 +673,22 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     <!-- 2. Cool Moonlit Twilight Glaze on cliffs/foliage -->
     <rect x="0" y="0" width="1344" height="756" fill="url(#nightCliffGlaze)" style="mix-blend-mode:multiply"/>
 
-    <!-- 3. Crescent Moon Halo, Twinkling Stars & Faint Nocturnal Cloud Wisps -->
+    <!-- 3. Crescent Moon Halo & Twinkling Stars -->
     <g id="night-sky-fx" style="mix-blend-mode:screen">
       <circle cx="550" cy="52" r="78" fill="url(#moonHaloGrad)" class="moon-halo"/>
-      <g opacity="{night_cloud_op}">
-        <g class="night-cloud-a">
-          <ellipse cx="95" cy="64" rx="115" ry="18" fill="url(#nightCloudGrad)"/>
-          <ellipse cx="155" cy="56" rx="76" ry="14" fill="url(#nightCloudGrad)"/>
-        </g>
-        <g class="night-cloud-b">
-          <ellipse cx="110" cy="102" rx="132" ry="19" fill="url(#nightCloudGrad)"/>
-          <ellipse cx="178" cy="96" rx="84" ry="14" fill="url(#nightCloudGrad)"/>
-        </g>
-      </g>
       {stars_xml}
+    </g>
+
+    <!-- 3b. Nocturnal Occluding Cloud Wisps (normal blend outside screen group) -->
+    <g id="night-clouds" opacity="{night_cloud_op}">
+      <g class="night-cloud-a">
+        <ellipse cx="95" cy="64" rx="115" ry="18" fill="url(#nightCloudGrad)"/>
+        <ellipse cx="155" cy="56" rx="76" ry="14" fill="url(#nightCloudGrad)"/>
+      </g>
+      <g class="night-cloud-b">
+        <ellipse cx="110" cy="102" rx="132" ry="19" fill="url(#nightCloudGrad)"/>
+        <ellipse cx="178" cy="96" rx="84" ry="14" fill="url(#nightCloudGrad)"/>
+      </g>
     </g>
 
     <!-- 6. Asynchronously Glowing Elven Crystal Lanterns -->
@@ -698,24 +705,37 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       </g>
     </g>"""
 
-    rider_fx = (
-        f"""
-    <!-- 5. Tiny Distant Elven Rider Crossing the High Curved Stone Bridge (Home-only) -->
-    <g class="bridge-rider">
+    rider_calm_cls = "bridge-rider" if is_home else "bridge-rider calm-hide"
+    if is_dark:
+        rider_dark_extras = (
+            '\n          <!-- Moonlight rim highlight & warm glowing travel lantern (Dark mode visibility) -->\n'
+            '          <path d="M -3.8 -3.0 Q 0.4 -4.3 3.4 -2.9 L 5.2 -5.0" fill="none" stroke="#c8dff7" stroke-width="0.65" stroke-linecap="round" opacity="0.92"/>\n'
+            '          <circle cx="3.6" cy="-5.8" r="7.5" fill="url(#riderLanternHalo)" style="mix-blend-mode:screen"/>\n'
+            '          <circle cx="3.6" cy="-5.8" r="1.25" fill="#f6dc9b"/>'
+        )
+        cloak_rim = ' stroke="#c8dff7" stroke-width="0.55"'
+        head_rim = ' stroke="#c8dff7" stroke-width="0.45"'
+    else:
+        rider_dark_extras = ""
+        cloak_rim = ""
+        head_rim = ""
+
+    rider_fx = f"""
+    <!-- 5. Distant Elven Rider Crossing the High Curved Stone Bridge -->
+    <g class="{rider_calm_cls}">
       <g class="rider-trot">
-        <!-- Horse silhouette with subtle counter-phase leg stride -->
-        <ellipse cx="0" cy="-2" rx="4.2" ry="1.8" fill="{rider_col}"/>
-        <line x1="-2.5" y1="-1" x2="-3.2" y2="2" stroke="{rider_col}" stroke-width="1" class="horse-leg-a"/>
-        <line x1="2.5" y1="-1" x2="3.2" y2="2" stroke="{rider_col}" stroke-width="1" class="horse-leg-b"/>
-        <path d="M 3.2 -2.6 L 5.2 -5.0 L 6.4 -4.2 L 4.4 -1.6 Z" fill="{rider_col}"/>
-        <!-- Cloaked rider with subtle cloak sway -->
-        <path d="M -1.5 -3.4 L 0.4 -8.2 L 2.2 -3.4 Z" fill="{cloak_col}" class="rider-cloak"/>
-        <circle cx="0.6" cy="-9.2" r="1.15" fill="{rider_col}"/>
+        <g transform="scale(1.35)">
+          <!-- Horse silhouette with subtle counter-phase leg stride -->
+          <ellipse cx="0" cy="-2" rx="4.2" ry="1.8" fill="{rider_col}"/>
+          <line x1="-2.5" y1="-1" x2="-3.2" y2="2" stroke="{rider_col}" stroke-width="1" class="horse-leg-a"/>
+          <line x1="2.5" y1="-1" x2="3.2" y2="2" stroke="{rider_col}" stroke-width="1" class="horse-leg-b"/>
+          <path d="M 3.2 -2.6 L 5.2 -5.0 L 6.4 -4.2 L 4.4 -1.6 Z" fill="{rider_col}"/>
+          <!-- Cloaked rider with subtle cloak sway -->
+          <path d="M -1.5 -3.4 L 0.4 -8.2 L 2.2 -3.4 Z" fill="{cloak_col}"{cloak_rim} class="rider-cloak"/>
+          <circle cx="0.6" cy="-9.2" r="1.15" fill="{rider_col}"{head_rim}/>{rider_dark_extras}
+        </g>
       </g>
     </g>"""
-        if is_home
-        else ""
-    )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid slice">
   <defs>
