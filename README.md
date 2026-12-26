@@ -10,13 +10,13 @@ A paired **Light & Dark** Antigravity UI theme set in the hidden autumn valley o
 
 ## What's Inside
 
-- **Light Mode (`rivendell-light`)** — Warm alabaster parchment (`#faf6ef`), deep cedar ink (`#241d17`), burnished autumn-bronze primary (`#8c5218`), river-teal links (`#176378`), and evergreen sage accents (`#286942`).
+- **Light Mode (`rivendell-light`)** — Warm alabaster parchment (`#f0e9dd`), deep cedar ink (`#211a14`), burnished autumn-bronze primary (`#804914`), river-teal links (`#14596e`), and evergreen sage accents (`#235e3a`).
   - Shimmering animated waterfalls with rising gorge mist across all four cascades.
   - Warm golden autumn leaves drifting lazily down through the valley breeze.
   - Sunlit turquoise river shimmer far below the bridge.
 - **Dark Mode (`rivendell-dark`)** — Deep moonlit twilight-indigo (`#0e1019`), pale silver-white text (`#e7eaf2`), elven-gold primary (`#e6b45c`), starlight-cyan links (`#84c2e6`), and asynchronously glowing warm crystal lanterns tucked into the cliffside pavilions, arches, and bridge towers.
-  - Cloudless starlit night sky with twinkling stars and a soft silver moon halo.
-- **Bonus (Both Modes):** Every once in a while, a tiny distant elven rider crosses the high curved stone bridge spanning the gorge.
+  - Cloudless starlit night sky with twinkling stars, a soft silver moon halo, and moonlit river shimmer below the bridge.
+- **Bonus (Home, Both Modes):** Every once in a while, a tiny distant elven rider crosses the high curved stone bridge spanning the gorge. Chat surfaces use a calmer profile with reduced particle density for distraction-free reading.
 
 All color pairs pass WCAG 2.1 contrast checks automatically, all four SVGs stay under the `400 KiB` budget (zero JS), and `@media (prefers-reduced-motion: reduce)` pauses every animation cleanly.
 
