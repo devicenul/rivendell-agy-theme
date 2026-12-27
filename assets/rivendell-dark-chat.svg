@@ -1,11 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <filter id="blurGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="5.5"/>
-    </filter>
-    <filter id="blurTight" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="1.5"/>
-    </filter>
     <!-- Night Twilight & Lantern Gradients -->
     <linearGradient id="nightCliffGlaze" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#4c6082" stop-opacity="0.52"/>
@@ -13,8 +7,8 @@
       <stop offset="100%" stop-color="#2c3b58" stop-opacity="0.48"/>
     </linearGradient>
     <radialGradient id="moonHaloGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#e8f0ff" stop-opacity="0.34"/>
-      <stop offset="45%" stop-color="#9cb4dc" stop-opacity="0.14"/>
+      <stop offset="0%" stop-color="#e8f0ff" stop-opacity="0.32"/>
+      <stop offset="45%" stop-color="#9cb4dc" stop-opacity="0.13"/>
       <stop offset="100%" stop-color="#607aa8" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="lanternHalo" cx="50%" cy="50%" r="50%">
@@ -24,17 +18,12 @@
     </radialGradient>
     <radialGradient id="lanternCore" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.96"/>
-      <stop offset="60%" stop-color="#ffd070" stop-opacity="0.82"/>
-      <stop offset="100%" stop-color="#e89428" stop-opacity="0.2"/>
-    </radialGradient>
-    <radialGradient id="nightCloudGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#0b1020" stop-opacity="0.92"/>
-      <stop offset="55%" stop-color="#131c33" stop-opacity="0.62"/>
-      <stop offset="100%" stop-color="#1a2540" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#ffd070" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#e89428" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="riderLanternHalo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fff4cf" stop-opacity="0.88"/>
-      <stop offset="45%" stop-color="#f6dc9b" stop-opacity="0.38"/>
+      <stop offset="0%" stop-color="#fff4cf" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#f6dc9b" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="#d99830" stop-opacity="0"/>
     </radialGradient>
     <!-- Waterfall Mist & Mist Leaf Highlight -->
@@ -44,19 +33,19 @@
       <stop offset="100%" stop-color="#3a4e68" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="mistLeafGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffeeb8" stop-opacity="0.72"/>
-      <stop offset="48%" stop-color="#e8a848" stop-opacity="0.28"/>
+      <stop offset="0%" stop-color="#ffeeb8" stop-opacity="0.68"/>
+      <stop offset="48%" stop-color="#e8a848" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="#b86c1c" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="chatVignette" cx="50%" cy="48%" r="74%">
-      <stop offset="0%" stop-color="#0e1019" stop-opacity="0.28"/>
-      <stop offset="72%" stop-color="#0e1019" stop-opacity="0.36"/>
-      <stop offset="100%" stop-color="#0e1019" stop-opacity="0.58"/>
+      <stop offset="0%" stop-color="#0e1019" stop-opacity="0.08"/>
+      <stop offset="72%" stop-color="#0e1019" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0e1019" stop-opacity="0.44"/>
     </radialGradient>
   </defs>
 
   <style>
-    /* Dual-Layer Shimmering Waterfalls, Rising Gorge Mist and River Glints */
+    /* Multi-Layer Shimmering Waterfalls, Rising Gorge Mist and River Glints */
     @keyframes fallFlowA {
       from { stroke-dashoffset: 97; }
       to { stroke-dashoffset: 0; }
@@ -69,15 +58,21 @@
       0%, 100% { transform: translateY(4px) scale(0.92); opacity: 0.46; }
       50% { transform: translateY(-6px) scale(1.08); opacity: 0.82; }
     }
-    @keyframes riverGlint {
-      0%, 100% { opacity: 0.14; transform: translateX(-3px); }
-      38% { opacity: 0.92; transform: translateX(2px); }
-      72% { opacity: 0.28; transform: translateX(4px); }
+    @keyframes riverGlintA {
+      0%, 100% { opacity: 0.14; transform: translateX(-2px); }
+      38% { opacity: 0.60; transform: translateX(2px); }
+      72% { opacity: 0.24; transform: translateX(3px); }
+    }
+    @keyframes riverGlintB {
+      0%, 100% { opacity: 0.22; transform: translateX(2px); }
+      44% { opacity: 0.56; transform: translateX(-2px); }
+      78% { opacity: 0.14; transform: translateX(-1px); }
     }
     .fall-flow-a { stroke-dasharray: 18 14 9 16 14 26; animation: fallFlowA 4.3s linear infinite; }
     .fall-flow-b { stroke-dasharray: 11 13 7 17 9 16; animation: fallFlowB 3.1s linear infinite; }
-    .fall-mist { transform-box: fill-box; transform-origin: center; animation: fallMist 10.1s ease-in-out infinite; }
-    .river-glint { animation: riverGlint 5.3s ease-in-out infinite; }
+    .fall-mist { transform-box: fill-box; transform-origin: center; animation: fallMist 23.1s ease-in-out infinite; }
+    .river-glint-a { animation: riverGlintA 5.3s ease-in-out infinite; }
+    .river-glint-b { animation: riverGlintB 6.1s ease-in-out infinite; }
 
     /* Drifting Autumn Leaves with 3D scaleY Tumble + Intermediate Flutter Stops */
     @keyframes leafDriftA {
@@ -101,12 +96,17 @@
 
     /* Night Moon Halo, Twinkling Stars and Asymmetric Elven Lanterns */
     @keyframes moonBreathe {
-      0%, 100% { opacity: 0.72; transform: scale(0.96); }
-      50% { opacity: 1; transform: scale(1.06); }
+      0%, 100% { opacity: 0.74; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.05); }
     }
-    @keyframes starTwinkle {
-      0%, 100% { opacity: 0.28; transform: scale(0.82); }
-      50% { opacity: 1; transform: scale(1.2); }
+    @keyframes starTwinkleA {
+      0%, 100% { opacity: 0.50; transform: scale(0.90); }
+      50% { opacity: 0.95; transform: scale(1.12); }
+    }
+    @keyframes starTwinkleB {
+      0%, 100% { opacity: 0.88; transform: scale(1.08); }
+      45% { opacity: 0.52; transform: scale(0.92); }
+      75% { opacity: 0.94; transform: scale(1.10); }
     }
     @keyframes lanternA {
       0%, 100% { opacity: 0.72; }
@@ -130,56 +130,42 @@
       91% { opacity: 0.88; }
     }
     .moon-halo { transform-origin: 550px 52px; animation: moonBreathe 14.9s ease-in-out infinite -5.7s; }
-    .star-twinkle { transform-box: fill-box; transform-origin: center; animation: starTwinkle 5.5s ease-in-out infinite; }
+    .star-twinkle { transform-box: fill-box; transform-origin: center; }
+    .star-a { animation: starTwinkleA 5.5s ease-in-out infinite; }
+    .star-b { animation: starTwinkleB 6.3s ease-in-out infinite; }
     .lantern-a { animation: lanternA 5.1s ease-in-out infinite; }
     .lantern-b { animation: lanternB 6.3s ease-in-out infinite; }
     .lantern-c { animation: lanternC 5.7s ease-in-out infinite; }
 
-    /* Nocturnal Occluding Cloud Wisps Drifting Past the Moonlit Valley Sky (normal blend) */
-    @keyframes nightCloudDriftA {
-      0% { transform: translateX(-180px); opacity: 0; }
-      18% { opacity: 0.40; }
-      82% { opacity: 0.40; }
-      100% { transform: translateX(1260px); opacity: 0; }
-    }
-    @keyframes nightCloudDriftB {
-      0% { transform: translateX(-220px); opacity: 0; }
-      20% { opacity: 0.32; }
-      80% { opacity: 0.32; }
-      100% { transform: translateX(1300px); opacity: 0; }
-    }
-    .night-cloud-a { animation: nightCloudDriftA 61s linear infinite -17s; }
-    .night-cloud-b { animation: nightCloudDriftB 89s linear infinite -53s; }
-
-    /* Distant Elven Rider Crossing the High Curved Stone Bridge (prime 43s, enters ~2.5s after load) */
+    /* Distant Elven Rider Crossing the High Curved Stone Bridge (rare 97s cycle, ~28% visible) */
     @keyframes bridgeRider {
-      0%, 22% { transform: translate(626px, 376px); opacity: 0; }
-      26% { transform: translate(638px, 373px); opacity: 0.92; }
-      58% { transform: translate(745px, 361px); opacity: 0.96; }
-      90% { transform: translate(854px, 373px); opacity: 0.92; }
-      94%, 100% { transform: translate(868px, 376px); opacity: 0; }
+      0%, 58% { transform: translate(624px, 377px); opacity: 0; }
+      61% { transform: translate(638px, 374px); opacity: 0.72; }
+      74% { transform: translate(745px, 362px); opacity: 0.78; }
+      87% { transform: translate(854px, 374px); opacity: 0.72; }
+      90%, 100% { transform: translate(868px, 377px); opacity: 0; }
     }
     @keyframes riderTrot {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-1.2px); }
+      50% { transform: translateY(-0.45px); }
     }
     @keyframes cloakSway {
-      0%, 100% { transform: rotate(-4deg); }
-      50% { transform: rotate(5deg); }
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2.5deg); }
     }
     @keyframes legStrideA {
-      0%, 100% { transform: rotate(-16deg); }
-      50% { transform: rotate(18deg); }
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(9deg); }
     }
     @keyframes legStrideB {
-      0%, 100% { transform: rotate(18deg); }
-      50% { transform: rotate(-16deg); }
+      0%, 100% { transform: rotate(9deg); }
+      50% { transform: rotate(-8deg); }
     }
-    .bridge-rider { animation: bridgeRider 43s linear infinite -7s; }
-    .rider-trot { animation: riderTrot 0.63s ease-in-out infinite; }
-    .rider-cloak { transform-origin: 0.4px -8.2px; animation: cloakSway 1.37s ease-in-out infinite; }
-    .horse-leg-a { transform-origin: -2.5px -1px; animation: legStrideA 0.63s ease-in-out infinite; }
-    .horse-leg-b { transform-origin: 2.5px -1px; animation: legStrideB 0.63s ease-in-out infinite; }
+    .bridge-rider { animation: bridgeRider 97s linear infinite -62s; }
+    .rider-trot { animation: riderTrot 0.78s ease-in-out infinite; }
+    .rider-cloak { transform-origin: -0.2px -6.8px; animation: cloakSway 1.67s ease-in-out infinite; }
+    .horse-leg-a { transform-origin: -2.2px -1.2px; animation: legStrideA 0.78s ease-in-out infinite; }
+    .horse-leg-b { transform-origin: 2.2px -1.2px; animation: legStrideB 0.78s ease-in-out infinite; }
 
     /* Gorge-Mist Highlighted Golden Leaves (coprime 31.7s / 43.3s) */
     @keyframes mistLeafDriftA {
@@ -200,8 +186,8 @@
     }
     @keyframes mistLeafHighlight {
       0%, 62% { transform: scale(0.45); opacity: 0; }
-      76% { transform: scale(1.18); opacity: 0.95; }
-      86% { transform: scale(1.05); opacity: 0.65; }
+      76% { transform: scale(1.12); opacity: 0.85; }
+      86% { transform: scale(1.02); opacity: 0.35; }
       94%, 100% { transform: scale(0.75); opacity: 0; }
     }
     .mist-leaf-a { transform-box: fill-box; transform-origin: center; animation: mistLeafDriftA 31.7s ease-in-out infinite; }
@@ -210,10 +196,12 @@
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
+      .river-glint { opacity: 0.35; }
+      .leaf-a, .leaf-b { opacity: 0; }
+      .moon-halo { opacity: 0.85; }
       .lantern-a, .lantern-b, .lantern-c { opacity: 0.88; }
       .star-twinkle { opacity: 0.8; }
-      .night-cloud-a, .night-cloud-b { opacity: 0; }
-      .bridge-rider { transform: translate(745px, 361px); opacity: 0.85; }
+      .bridge-rider { transform: translate(745px, 362px); opacity: 0.72; }
       .mist-leaf-a, .mist-leaf-b, .mist-leaf-glow { opacity: 0; }
     }
   </style>
@@ -230,90 +218,85 @@
 
     <!-- 3. Crescent Moon Halo & Twinkling Stars -->
     <g id="night-sky-fx" style="mix-blend-mode:screen">
-      <circle cx="550" cy="52" r="78" fill="url(#moonHaloGrad)" class="moon-halo"/>
-      <circle cx="495" cy="28" r="1.1" fill="#edf3ff" class="star-twinkle" style="animation-duration:4.5s;animation-delay:-0.8s"/>
-      <circle cx="685" cy="22" r="1.0" fill="#edf3ff" class="star-twinkle" style="animation-duration:5.3s;animation-delay:-1.5s"/>
-      <circle cx="810" cy="32" r="1.1" fill="#edf3ff" class="star-twinkle" style="animation-duration:4.9s;animation-delay:-3.1s"/>
-      <circle cx="945" cy="26" r="1.0" fill="#edf3ff" class="star-twinkle" style="animation-duration:6.7s;animation-delay:-2.9s"/>
-      <circle cx="1085" cy="24" r="1.1" fill="#edf3ff" class="star-twinkle" style="animation-duration:6.3s;animation-delay:-4.6s"/>
-      <circle cx="780" cy="108" r="1.0" fill="#edf3ff" class="star-twinkle" style="animation-duration:6.9s;animation-delay:-3.7s"/>
-    </g>
-
-    <!-- 3b. Nocturnal Occluding Cloud Wisps (normal blend outside screen group) -->
-    <g id="night-clouds" opacity="0.75">
-      <g class="night-cloud-a">
-        <ellipse cx="95" cy="64" rx="115" ry="18" fill="url(#nightCloudGrad)"/>
-        <ellipse cx="155" cy="56" rx="76" ry="14" fill="url(#nightCloudGrad)"/>
-      </g>
-      <g class="night-cloud-b">
-        <ellipse cx="110" cy="102" rx="132" ry="19" fill="url(#nightCloudGrad)"/>
-        <ellipse cx="178" cy="96" rx="84" ry="14" fill="url(#nightCloudGrad)"/>
-      </g>
+      <circle cx="550" cy="52" r="62" fill="url(#moonHaloGrad)" class="moon-halo"/>
+      <circle cx="495" cy="28" r="1.1" fill="#edf3ff" class="star-twinkle star-a" style="animation-duration:4.5s;animation-delay:-0.8s"/>
+      <circle cx="685" cy="22" r="1.0" fill="#edf3ff" class="star-twinkle star-b" style="animation-duration:5.3s;animation-delay:-1.5s"/>
+      <circle cx="810" cy="32" r="1.1" fill="#edf3ff" class="star-twinkle star-a" style="animation-duration:4.9s;animation-delay:-3.1s"/>
+      <circle cx="945" cy="26" r="1.0" fill="#edf3ff" class="star-twinkle star-b" style="animation-duration:6.7s;animation-delay:-2.9s"/>
+      <circle cx="1085" cy="24" r="1.1" fill="#edf3ff" class="star-twinkle star-a" style="animation-duration:6.3s;animation-delay:-4.6s"/>
+      <circle cx="780" cy="108" r="1.0" fill="#edf3ff" class="star-twinkle star-b" style="animation-duration:6.9s;animation-delay:-3.7s"/>
     </g>
 
     <!-- 6. Asynchronously Glowing Elven Crystal Lanterns -->
-    <g id="elven-lanterns" opacity="0.76" style="mix-blend-mode:screen">
-      <g class="lantern-a" style="animation-duration:4.7s;animation-delay:-0.6s"><circle cx="142" cy="434" r="20" fill="url(#lanternHalo)"/><circle cx="142" cy="434" r="4.5" fill="url(#lanternCore)" filter="url(#blurTight)"/></g>
-      <g class="lantern-b" style="animation-duration:6.3s;animation-delay:-3.8s"><circle cx="238" cy="444" r="24" fill="url(#lanternHalo)"/><circle cx="238" cy="444" r="5.2" fill="url(#lanternCore)" filter="url(#blurTight)"/></g>
-      <g class="lantern-c" style="animation-duration:5.3s;animation-delay:-1.9s"><circle cx="294" cy="488" r="22" fill="url(#lanternHalo)"/><circle cx="294" cy="488" r="4.8" fill="url(#lanternCore)" filter="url(#blurTight)"/></g>
-      <g class="lantern-a" style="animation-duration:7.1s;animation-delay:-5.2s"><circle cx="376" cy="488" r="20" fill="url(#lanternHalo)"/><circle cx="376" cy="488" r="4.6" fill="url(#lanternCore)" filter="url(#blurTight)"/></g>
-      <g class="lantern-b" style="animation-duration:5.9s;animation-delay:-2.4s"><circle cx="416" cy="440" r="19" fill="url(#lanternHalo)"/><circle cx="416" cy="440" r="4.4" fill="url(#lanternCore)" filter="url(#blurTight)"/></g>
-      <g class="lantern-c" style="animation-duration:6.7s;animation-delay:-4.1s"><circle cx="348" cy="326" r="18" fill="url(#lanternHalo)"/><circle cx="348" cy="326" r="4.2" fill="url(#lanternCore)" filter="url(#blurTight)"/></g>
-      <g class="lantern-a" style="animation-duration:4.3s;animation-delay:-1.2s"><circle cx="460" cy="322" r="20" fill="url(#lanternHalo)"/><circle cx="460" cy="322" r="4.6" fill="url(#lanternCore)" filter="url(#blurTight)"/></g>
-      <g class="lantern-b" style="animation-duration:7.9s;animation-delay:-6.0s"><circle cx="532" cy="372" r="16" fill="url(#lanternHalo)"/><circle cx="532" cy="372" r="3.8" fill="url(#lanternCore)" filter="url(#blurTight)"/></g>
-      <g class="lantern-c" style="animation-duration:5.1s;animation-delay:-0.9s"><circle cx="616" cy="360" r="17" fill="url(#lanternHalo)"/><circle cx="616" cy="360" r="4.0" fill="url(#lanternCore)" filter="url(#blurTight)"/></g>
-      <g class="lantern-a" style="animation-duration:6.1s;animation-delay:-3.3s"><circle cx="882" cy="360" r="17" fill="url(#lanternHalo)"/><circle cx="882" cy="360" r="4.0" fill="url(#lanternCore)" filter="url(#blurTight)"/></g>
-      <g class="lantern-b" style="animation-duration:7.3s;animation-delay:-2.1s"><circle cx="956" cy="362" r="18" fill="url(#lanternHalo)"/><circle cx="956" cy="362" r="4.2" fill="url(#lanternCore)" filter="url(#blurTight)"/></g>
-      <g class="lantern-c" style="animation-duration:4.9s;animation-delay:-4.5s"><circle cx="1046" cy="392" r="17" fill="url(#lanternHalo)"/><circle cx="1046" cy="392" r="4.0" fill="url(#lanternCore)" filter="url(#blurTight)"/></g>
-      <g class="lantern-a" style="animation-duration:5.7s;animation-delay:-1.7s"><circle cx="1156" cy="398" r="26" fill="url(#lanternHalo)"/><circle cx="1156" cy="398" r="5.5" fill="url(#lanternCore)" filter="url(#blurTight)"/></g>
-      <g class="lantern-b" style="animation-duration:6.9s;animation-delay:-5.4s"><circle cx="1102" cy="456" r="22" fill="url(#lanternHalo)"/><circle cx="1102" cy="456" r="4.8" fill="url(#lanternCore)" filter="url(#blurTight)"/></g>
-      <g class="lantern-c" style="animation-duration:4.5s;animation-delay:-2.8s"><circle cx="1184" cy="464" r="24" fill="url(#lanternHalo)"/><circle cx="1184" cy="464" r="5.0" fill="url(#lanternCore)" filter="url(#blurTight)"/></g>
-      <g class="lantern-a" style="animation-duration:7.7s;animation-delay:-0.4s"><circle cx="1250" cy="458" r="20" fill="url(#lanternHalo)"/><circle cx="1250" cy="458" r="4.6" fill="url(#lanternCore)" filter="url(#blurTight)"/></g>
+    <g id="elven-lanterns" opacity="0.78" style="mix-blend-mode:screen">
+      <g class="lantern-a" style="animation-duration:4.7s;animation-delay:-0.6s"><circle cx="142" cy="434" r="20" fill="url(#lanternHalo)"/><circle cx="142" cy="434" r="4.5" fill="url(#lanternCore)"/></g>
+      <g class="lantern-b" style="animation-duration:6.3s;animation-delay:-3.8s"><circle cx="238" cy="444" r="24" fill="url(#lanternHalo)"/><circle cx="238" cy="444" r="5.2" fill="url(#lanternCore)"/></g>
+      <g class="lantern-c" style="animation-duration:5.3s;animation-delay:-1.9s"><circle cx="318" cy="470" r="19" fill="url(#lanternHalo)"/><circle cx="318" cy="470" r="4.4" fill="url(#lanternCore)"/></g>
+      <g class="lantern-a" style="animation-duration:7.1s;animation-delay:-5.2s"><circle cx="376" cy="488" r="20" fill="url(#lanternHalo)"/><circle cx="376" cy="488" r="4.6" fill="url(#lanternCore)"/></g>
+      <g class="lantern-b" style="animation-duration:5.9s;animation-delay:-2.4s"><circle cx="416" cy="440" r="19" fill="url(#lanternHalo)"/><circle cx="416" cy="440" r="4.4" fill="url(#lanternCore)"/></g>
+      <g class="lantern-c" style="animation-duration:6.7s;animation-delay:-4.1s"><circle cx="348" cy="326" r="18" fill="url(#lanternHalo)"/><circle cx="348" cy="326" r="4.2" fill="url(#lanternCore)"/></g>
+      <g class="lantern-a" style="animation-duration:4.3s;animation-delay:-1.2s"><circle cx="460" cy="322" r="20" fill="url(#lanternHalo)"/><circle cx="460" cy="322" r="4.6" fill="url(#lanternCore)"/></g>
+      <g class="lantern-b" style="animation-duration:7.9s;animation-delay:-6.0s"><circle cx="532" cy="372" r="16" fill="url(#lanternHalo)"/><circle cx="532" cy="372" r="3.8" fill="url(#lanternCore)"/></g>
+      <g class="lantern-c" style="animation-duration:5.1s;animation-delay:-0.9s"><circle cx="616" cy="360" r="17" fill="url(#lanternHalo)"/><circle cx="616" cy="360" r="4.0" fill="url(#lanternCore)"/></g>
+      <g class="lantern-a" style="animation-duration:6.1s;animation-delay:-3.3s"><circle cx="882" cy="360" r="17" fill="url(#lanternHalo)"/><circle cx="882" cy="360" r="4.0" fill="url(#lanternCore)"/></g>
+      <g class="lantern-b" style="animation-duration:7.3s;animation-delay:-2.1s"><circle cx="956" cy="362" r="18" fill="url(#lanternHalo)"/><circle cx="956" cy="362" r="4.2" fill="url(#lanternCore)"/></g>
+      <g class="lantern-c" style="animation-duration:4.9s;animation-delay:-4.5s"><circle cx="1046" cy="392" r="17" fill="url(#lanternHalo)"/><circle cx="1046" cy="392" r="4.0" fill="url(#lanternCore)"/></g>
+      <g class="lantern-a" style="animation-duration:5.7s;animation-delay:-1.7s"><circle cx="1156" cy="398" r="26" fill="url(#lanternHalo)"/><circle cx="1156" cy="398" r="5.5" fill="url(#lanternCore)"/></g>
+      <g class="lantern-b" style="animation-duration:6.9s;animation-delay:-5.4s"><circle cx="1102" cy="456" r="22" fill="url(#lanternHalo)"/><circle cx="1102" cy="456" r="4.8" fill="url(#lanternCore)"/></g>
+      <g class="lantern-c" style="animation-duration:4.5s;animation-delay:-2.8s"><circle cx="1184" cy="464" r="24" fill="url(#lanternHalo)"/><circle cx="1184" cy="464" r="5.0" fill="url(#lanternCore)"/></g>
     </g>
 
     <!-- 4. Shimmering Waterfalls and Rising Gorge Mist -->
     <g id="waterfalls-fx" style="mix-blend-mode:screen">
-      <g filter="url(#blurGlow)">
-        <path d="M 278 88 Q 294 175 310 278" fill="none" stroke="#c8e0f5" stroke-width="4.2" stroke-linecap="round" opacity="0.18" class="fall-flow-a" style="animation-duration:4.1s;animation-delay:-0.5s"/>
-        <path d="M 488 446 Q 512 535 536 632" fill="none" stroke="#c8e0f5" stroke-width="4.6" stroke-linecap="round" opacity="0.18" class="fall-flow-a" style="animation-duration:4.7s;animation-delay:-2.1s"/>
-        <path d="M 1150 88 Q 1134 190 1120 296" fill="none" stroke="#c8e0f5" stroke-width="3.8" stroke-linecap="round" opacity="0.18" class="fall-flow-a" style="animation-duration:4.3s;animation-delay:-1.3s"/>
-        <path d="M 1002 504 Q 974 615 944 734" fill="none" stroke="#c8e0f5" stroke-width="4.8" stroke-linecap="round" opacity="0.18" class="fall-flow-a" style="animation-duration:5.3s;animation-delay:-3.4s"/>
+      <g>
+        <path d="M 278 88 Q 294 175 310 278" fill="none" stroke="#b8d6f0" stroke-width="8.8" stroke-linecap="round" opacity="0.07" class="fall-flow-a" style="animation-duration:4.1s;animation-delay:-0.5s"/>
+        <path d="M 488 446 Q 512 535 536 632" fill="none" stroke="#b8d6f0" stroke-width="9.7" stroke-linecap="round" opacity="0.07" class="fall-flow-a" style="animation-duration:4.7s;animation-delay:-2.1s"/>
+        <path d="M 1150 88 Q 1134 190 1120 296" fill="none" stroke="#b8d6f0" stroke-width="8.0" stroke-linecap="round" opacity="0.07" class="fall-flow-a" style="animation-duration:4.3s;animation-delay:-1.3s"/>
+        <path d="M 1002 504 Q 974 615 944 734" fill="none" stroke="#b8d6f0" stroke-width="10.1" stroke-linecap="round" opacity="0.07" class="fall-flow-a" style="animation-duration:5.3s;animation-delay:-3.4s"/>
+        <path d="M 1056 182 Q 1052 236 1048 290" fill="none" stroke="#b8d6f0" stroke-width="5.0" stroke-linecap="round" opacity="0.07" class="fall-flow-a" style="animation-duration:4.9s;animation-delay:-2.7s"/>
       </g>
-      <g filter="url(#blurTight)">
-        <path d="M 278 88 Q 294 175 310 278" fill="none" stroke="#e2f1ff" stroke-width="2.0" stroke-linecap="round" opacity="0.15" class="fall-flow-b" style="animation-duration:2.9s;animation-delay:-1.7s"/>
-        <path d="M 488 446 Q 512 535 536 632" fill="none" stroke="#e2f1ff" stroke-width="2.2" stroke-linecap="round" opacity="0.15" class="fall-flow-b" style="animation-duration:3.1s;animation-delay:-0.8s"/>
-        <path d="M 1150 88 Q 1134 190 1120 296" fill="none" stroke="#e2f1ff" stroke-width="1.8" stroke-linecap="round" opacity="0.15" class="fall-flow-b" style="animation-duration:3.3s;animation-delay:-2.4s"/>
-        <path d="M 1002 504 Q 974 615 944 734" fill="none" stroke="#e2f1ff" stroke-width="2.3" stroke-linecap="round" opacity="0.15" class="fall-flow-b" style="animation-duration:3.7s;animation-delay:-1.1s"/>
+      <g>
+        <path d="M 278 88 Q 294 175 310 278" fill="none" stroke="#d0e6fa" stroke-width="4.2" stroke-linecap="round" opacity="0.14" class="fall-flow-a" style="animation-duration:4.1s;animation-delay:-0.5s"/>
+        <path d="M 488 446 Q 512 535 536 632" fill="none" stroke="#d0e6fa" stroke-width="4.6" stroke-linecap="round" opacity="0.14" class="fall-flow-a" style="animation-duration:4.7s;animation-delay:-2.1s"/>
+        <path d="M 1150 88 Q 1134 190 1120 296" fill="none" stroke="#d0e6fa" stroke-width="3.8" stroke-linecap="round" opacity="0.14" class="fall-flow-a" style="animation-duration:4.3s;animation-delay:-1.3s"/>
+        <path d="M 1002 504 Q 974 615 944 734" fill="none" stroke="#d0e6fa" stroke-width="4.8" stroke-linecap="round" opacity="0.14" class="fall-flow-a" style="animation-duration:5.3s;animation-delay:-3.4s"/>
+        <path d="M 1056 182 Q 1052 236 1048 290" fill="none" stroke="#d0e6fa" stroke-width="2.4" stroke-linecap="round" opacity="0.14" class="fall-flow-a" style="animation-duration:4.9s;animation-delay:-2.7s"/>
       </g>
-      <ellipse cx="312" cy="276" rx="36" ry="18" fill="url(#mistGrad)" class="fall-mist" style="animation-duration:9.7s;animation-delay:-2.3s"/>
-      <ellipse cx="538" cy="634" rx="48" ry="22" fill="url(#mistGrad)" class="fall-mist" style="animation-duration:11.3s;animation-delay:-5.9s"/>
-      <ellipse cx="1120" cy="294" rx="34" ry="16" fill="url(#mistGrad)" class="fall-mist" style="animation-duration:10.1s;animation-delay:-3.7s"/>
-      <ellipse cx="938" cy="728" rx="52" ry="24" fill="url(#mistGrad)" class="fall-mist" style="animation-duration:13.1s;animation-delay:-7.4s"/>
+      <g>
+        <path d="M 278 88 Q 294 175 310 278" fill="none" stroke="#e8f4ff" stroke-width="2.0" stroke-linecap="round" opacity="0.15" class="fall-flow-b" style="animation-duration:2.9s;animation-delay:-1.7s"/>
+        <path d="M 488 446 Q 512 535 536 632" fill="none" stroke="#e8f4ff" stroke-width="2.2" stroke-linecap="round" opacity="0.15" class="fall-flow-b" style="animation-duration:3.1s;animation-delay:-0.8s"/>
+        <path d="M 1150 88 Q 1134 190 1120 296" fill="none" stroke="#e8f4ff" stroke-width="1.8" stroke-linecap="round" opacity="0.15" class="fall-flow-b" style="animation-duration:3.3s;animation-delay:-2.4s"/>
+        <path d="M 1002 504 Q 974 615 944 734" fill="none" stroke="#e8f4ff" stroke-width="2.3" stroke-linecap="round" opacity="0.15" class="fall-flow-b" style="animation-duration:3.7s;animation-delay:-1.1s"/>
+        <path d="M 1056 182 Q 1052 236 1048 290" fill="none" stroke="#e8f4ff" stroke-width="1.2" stroke-linecap="round" opacity="0.15" class="fall-flow-b" style="animation-duration:3.5s;animation-delay:-0.9s"/>
+      </g>
+      <ellipse cx="312" cy="276" rx="36" ry="18" fill="url(#mistGrad)" class="fall-mist" style="animation-duration:19.3s;animation-delay:-4.3s"/>
+      <ellipse cx="538" cy="634" rx="48" ry="22" fill="url(#mistGrad)" class="fall-mist" style="animation-duration:23.1s;animation-delay:-11.9s"/>
+      <ellipse cx="1120" cy="294" rx="34" ry="16" fill="url(#mistGrad)" class="fall-mist" style="animation-duration:27.7s;animation-delay:-7.7s"/>
+      <ellipse cx="938" cy="728" rx="52" ry="24" fill="url(#mistGrad)" class="fall-mist" style="animation-duration:31.3s;animation-delay:-15.4s"/>
+      <ellipse cx="1048" cy="290" rx="20" ry="10" fill="url(#mistGrad)" class="fall-mist" style="animation-duration:21.7s;animation-delay:-9.1s"/>
     </g>
 
     <!-- 4b. Sunlit / Moonlit River Shimmer Below the Bridge -->
-    <g id="river-shimmer" opacity="0.22" filter="url(#blurTight)" style="mix-blend-mode:screen">
-      <line x1="650" y1="548" x2="706" y2="546" stroke="#9ec8ed" stroke-width="1.5" stroke-linecap="round" class="river-glint" style="animation-duration:4.3s;animation-delay:-0.7s"/>
-      <line x1="634" y1="602" x2="712" y2="598" stroke="#9ec8ed" stroke-width="1.6" stroke-linecap="round" class="river-glint" style="animation-duration:6.7s;animation-delay:-4.1s"/>
-      <line x1="666" y1="656" x2="754" y2="652" stroke="#9ec8ed" stroke-width="2.0" stroke-linecap="round" class="river-glint" style="animation-duration:7.1s;animation-delay:-3.8s"/>
-      <line x1="742" y1="696" x2="824" y2="693" stroke="#9ec8ed" stroke-width="1.6" stroke-linecap="round" class="river-glint" style="animation-duration:7.9s;animation-delay:-5.2s"/>
+    <g id="river-shimmer" opacity="0.24" style="mix-blend-mode:screen">
+      <line x1="742" y1="548" x2="766" y2="547" stroke="#9ec8ed" stroke-width="1.3" stroke-linecap="round" class="river-glint river-glint-a" style="animation-duration:4.3s;animation-delay:-0.7s"/>
+      <line x1="712" y1="604" x2="752" y2="602" stroke="#9ec8ed" stroke-width="1.5" stroke-linecap="round" class="river-glint river-glint-a" style="animation-duration:6.7s;animation-delay:-4.1s"/>
+      <line x1="668" y1="656" x2="750" y2="652" stroke="#9ec8ed" stroke-width="1.9" stroke-linecap="round" class="river-glint river-glint-a" style="animation-duration:7.1s;animation-delay:-3.8s"/>
+      <line x1="740" y1="696" x2="818" y2="693" stroke="#9ec8ed" stroke-width="1.5" stroke-linecap="round" class="river-glint river-glint-a" style="animation-duration:7.9s;animation-delay:-5.2s"/>
     </g>
-    <!-- 5. Distant Elven Rider Crossing the High Curved Stone Bridge -->
+    <!-- 5. Distant Elven Rider Crossing the High Curved Stone Bridge (realistic scale) -->
     <g class="bridge-rider calm-hide">
       <g class="rider-trot">
-        <g transform="scale(1.35)">
-          <!-- Horse silhouette with subtle counter-phase leg stride -->
-          <ellipse cx="0" cy="-2" rx="4.2" ry="1.8" fill="#1b2234"/>
-          <line x1="-2.5" y1="-1" x2="-3.2" y2="2" stroke="#1b2234" stroke-width="1" class="horse-leg-a"/>
-          <line x1="2.5" y1="-1" x2="3.2" y2="2" stroke="#1b2234" stroke-width="1" class="horse-leg-b"/>
-          <path d="M 3.2 -2.6 L 5.2 -5.0 L 6.4 -4.2 L 4.4 -1.6 Z" fill="#1b2234"/>
-          <!-- Cloaked rider with subtle cloak sway -->
-          <path d="M -1.5 -3.4 L 0.4 -8.2 L 2.2 -3.4 Z" fill="#7e9ac2" stroke="#c8dff7" stroke-width="0.55" class="rider-cloak"/>
-          <circle cx="0.6" cy="-9.2" r="1.15" fill="#1b2234" stroke="#c8dff7" stroke-width="0.45"/>
-          <!-- Moonlight rim highlight & warm glowing travel lantern (Dark mode visibility) -->
-          <path d="M -3.8 -3.0 Q 0.4 -4.3 3.4 -2.9 L 5.2 -5.0" fill="none" stroke="#c8dff7" stroke-width="0.65" stroke-linecap="round" opacity="0.92"/>
-          <circle cx="3.6" cy="-5.8" r="7.5" fill="url(#riderLanternHalo)" style="mix-blend-mode:screen"/>
-          <circle cx="3.6" cy="-5.8" r="1.25" fill="#f6dc9b"/>
+        <g transform="scale(0.68)">
+          <!-- Painterly distant horse silhouette with delicate gait behind bridge parapet -->
+          <path d="M -5.4 -2.0 Q -4.2 -3.1 -2.0 -3.1 L 1.6 -3.1 Q 3.1 -3.3 4.0 -5.2 Q 4.5 -5.8 5.2 -5.4 L 5.8 -4.4 Q 5.2 -4.0 4.4 -4.2 Q 3.7 -2.9 3.1 -1.3 Q 1.0 -0.9 -2.8 -1.0 Q -4.3 -1.0 -5.2 -0.3 Q -5.8 -1.1 -5.4 -2.0 Z" fill="#242e44"/>
+          <line x1="-2.2" y1="-1.2" x2="-2.6" y2="1.2" stroke="#242e44" stroke-width="0.75" stroke-linecap="round" class="horse-leg-a"/>
+          <line x1="2.2" y1="-1.2" x2="2.6" y2="1.2" stroke="#242e44" stroke-width="0.75" stroke-linecap="round" class="horse-leg-b"/>
+          <!-- Hooded cloaked rider profile with gentle cape sway -->
+          <path d="M -2.2 -3.0 Q -1.2 -6.2 0.2 -7.4 Q 1.0 -7.9 1.6 -7.2 Q 2.0 -6.4 1.6 -5.0 Q 2.0 -3.8 2.1 -2.8 Q 0.0 -2.4 -2.2 -3.0 Z" fill="#364766" stroke="#9ab6d8" stroke-width="0.35" stroke-opacity="0.45" class="rider-cloak"/>
+          <!-- Subtle moonlight rim & warm distant travel lantern (Dark mode visibility) -->
+          <path d="M -3.4 -3.1 Q 0.2 -3.7 3.0 -3.2 Q 4.0 -4.8 4.8 -5.2" fill="none" stroke="#9ab6d8" stroke-width="0.45" stroke-linecap="round" opacity="0.58"/>
+          <circle cx="3.2" cy="-5.2" r="4.2" fill="url(#riderLanternHalo)" style="mix-blend-mode:screen"/>
+          <circle cx="3.2" cy="-5.2" r="0.75" fill="#f6dc9b" opacity="0.88"/>
         </g>
       </g>
     </g>
@@ -325,8 +308,8 @@
       <g transform="translate(1045,105)" opacity="0.48"><g class="leaf-a" style="animation-duration:17.9s;animation-delay:-11.5s"><ellipse cx="0" cy="0" rx="3.20" ry="1.50" fill="#d9a75c" transform="rotate(-24)"/></g></g>
       <g transform="translate(290,290)" opacity="0.48"><g class="leaf-b" style="animation-duration:20.3s;animation-delay:-16.1s"><ellipse cx="0" cy="0" rx="2.88" ry="1.35" fill="#c98d44" transform="rotate(-24)"/></g></g>
       <g id="mist-leaves" class="calm-hide">
-        <g transform="translate(486,442)" opacity="0.68"><g class="mist-leaf-a" style="animation-duration:31.7s;animation-delay:-9.4s"><circle cx="0" cy="0" r="10.5" fill="url(#mistLeafGlow)" class="mist-leaf-glow" style="animation-duration:31.7s;animation-delay:-9.4s"/><ellipse cx="0" cy="0" rx="3.4" ry="1.6" fill="#e8b45c" transform="rotate(-22)"/></g></g>
-        <g transform="translate(972,468)" opacity="0.68"><g class="mist-leaf-b" style="animation-duration:43.3s;animation-delay:-24.1s"><circle cx="0" cy="0" r="10.5" fill="url(#mistLeafGlow)" class="mist-leaf-glow" style="animation-duration:43.3s;animation-delay:-24.1s"/><ellipse cx="0" cy="0" rx="3.4" ry="1.6" fill="#e8b45c" transform="rotate(-22)"/></g></g>
+        <g transform="translate(486,442)" opacity="0.68"><g class="mist-leaf-a" style="animation-duration:31.7s;animation-delay:-9.4s"><circle cx="0" cy="0" r="9.5" fill="url(#mistLeafGlow)" class="mist-leaf-glow" style="animation-duration:31.7s;animation-delay:-9.4s"/><ellipse cx="0" cy="0" rx="3.4" ry="1.6" fill="#e8b45c" transform="rotate(-22)"/></g></g>
+        <g transform="translate(972,468)" opacity="0.68"><g class="mist-leaf-b" style="animation-duration:43.3s;animation-delay:-24.1s"><circle cx="0" cy="0" r="9.5" fill="url(#mistLeafGlow)" class="mist-leaf-glow" style="animation-duration:43.3s;animation-delay:-24.1s"/><ellipse cx="0" cy="0" rx="3.4" ry="1.6" fill="#e8b45c" transform="rotate(-22)"/></g></g>
       </g>
     </g>
   </g>
